@@ -2,7 +2,16 @@
 
 A static portfolio for Sachin Singh, a computer science student at IIIT Kottayam. It showcases professional experience, engineering projects, technical skills, education, and contact details.
 
+[Visit the portfolio](https://sachhu04.github.io/)
+
 The site uses Astro, React, TypeScript, and Tailwind CSS. Project screenshots and the Space Grotesk font are served locally.
+
+## Features
+
+- Responsive, dark-themed layout with section navigation and reduced-motion support.
+- Featured projects with screenshots, technical highlights, source repositories, and live-site links.
+- Experience, education, skills, achievements, and a downloadable resume.
+- A Formspree contact form alongside direct email, phone, and social links.
 
 ## Local development
 
@@ -39,9 +48,11 @@ The downloadable resume is `public/Sachin-Singh-Resume.pdf`. Replace that file w
 
 Global colors and typography are defined in `src/styles/theme.css` and `tailwind.config.mjs`. The favicon and social preview live in `public/`. The canonical site address is configured in `astro.config.mjs`.
 
+The contact form endpoint is configured in `src/components/contact.astro`. Formspree must be enabled and configured to receive messages for that form. Its submission endpoint is part of the generated page. Account API keys should remain private and are not needed by this site. The form can be configured in the Formspree dashboard to restrict submissions to `sachhu04.github.io`.
+
 ## GitHub Pages
 
-The intended site address is `https://sachhu04.github.io/`. In the repository's **Settings → Pages**, select **GitHub Actions** as the build and deployment source.
+The site address is [sachhu04.github.io](https://sachhu04.github.io/). In the repository's **Settings → Pages**, select **GitHub Actions** as the build and deployment source. This uses the Astro build output instead of the default Jekyll builder.
 
 The workflow in `.github/workflows/deploy.yml` builds the site and uploads `dist/` on pushes to `main`. It deploys only when manually started from **Actions → Build and deploy to GitHub Pages → Run workflow**. Select `main` and run it after the site has been approved for publication. The workflow uses the `github-pages` environment.
 

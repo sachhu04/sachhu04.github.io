@@ -4,7 +4,7 @@ export const profile = {
   institution: "IIIT Kottayam",
   upcoming: "Incoming intern at Hewlett Packard Enterprise · February 2027",
   introduction:
-    "I build web applications and developer tools, from Kubernetes dashboards to interactive algorithm visualizations.",
+    "I build software and developer tools, with a growing interest in backend engineering, cloud infrastructure and distributed systems.",
   email: "sachinsingh.engineer@gmail.com",
   phone: "+91 9082195616",
   resumePath: "/Sachin-Singh-Resume.pdf",
