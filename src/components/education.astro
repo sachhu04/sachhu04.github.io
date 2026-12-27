@@ -1,11 +1,6 @@
 ---
 import { education } from "@/data/education";
-
-const monthFormat = new Intl.DateTimeFormat("en-GB", {
-  month: "short",
-  year: "numeric",
-  timeZone: "UTC",
-});
+import DateRange from "./dateRange.astro";
 ---
 
 <section
@@ -28,14 +23,11 @@ const monthFormat = new Intl.DateTimeFormat("en-GB", {
         </div>
         <div class="space-y-1 text-sm md:shrink-0 md:text-right">
           <p class="text-muted">
-            <time datetime={entry.start}>
-              {monthFormat.format(new Date(entry.start))}
-            </time>
-            {" – "}
-            <time datetime={entry.end}>
-              {monthFormat.format(new Date(entry.end))}
-            </time>
-            {entry.expected && " (expected)"}
+            <DateRange
+              start={entry.start}
+              end={entry.end}
+              expected={entry.expected}
+            />
           </p>
           <p class="font-medium">{entry.result}</p>
         </div>

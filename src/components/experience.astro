@@ -1,0 +1,45 @@
+---
+import { experience } from "@/data/experience";
+import DateRange from "./dateRange.astro";
+---
+
+<section
+  id="experience"
+  aria-labelledby="experience-title"
+  class="grid gap-8 border-t border-divider py-12 md:py-16 lg:grid-cols-[1fr_2fr] lg:gap-12"
+>
+  <h2
+    id="experience-title"
+    class="text-4xl font-medium tracking-tight md:text-5xl"
+  >
+    Experience
+  </h2>
+  <ol class="divide-y divide-divider">
+    {experience.map((entry) => (
+      <li class="py-5 first:pt-0 last:pb-0">
+        <div class="flex flex-col justify-between gap-3 md:flex-row md:gap-8">
+          <div>
+            <h3 class="text-xl font-medium">{entry.organization}</h3>
+            <p class="mt-1 text-muted">{entry.role}</p>
+          </div>
+          <div class="space-y-1 text-sm text-muted md:shrink-0 md:text-right">
+            <p>
+              <DateRange start={entry.start} end={entry.end} />
+            </p>
+            <p>{entry.location}</p>
+          </div>
+        </div>
+        <ul class="mt-5 list-disc space-y-2 pl-5 leading-relaxed text-muted">
+          {entry.highlights.map((highlight) => (
+            <li>{highlight}</li>
+          ))}
+        </ul>
+        <p class="mt-4 text-sm text-muted">
+          <span class="font-medium text-foreground">Tools</span>
+          {" · "}
+          {entry.tools.join(", ")}
+        </p>
+      </li>
+    ))}
+  </ol>
+</section>

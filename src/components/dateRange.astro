@@ -1,0 +1,19 @@
+---
+interface Props {
+  start: string;
+  end: string;
+  expected?: boolean;
+}
+
+const { start, end, expected } = Astro.props;
+const monthFormat = new Intl.DateTimeFormat("en-GB", {
+  month: "short",
+  year: "numeric",
+  timeZone: "UTC",
+});
+---
+
+<time datetime={start}>{monthFormat.format(new Date(start))}</time>
+{" – "}
+<time datetime={end}>{monthFormat.format(new Date(end))}</time>
+{expected && " (expected)"}
