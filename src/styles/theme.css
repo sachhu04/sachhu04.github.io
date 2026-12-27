@@ -36,10 +36,6 @@ main > section.grid {
     padding-bottom: 8rem;
   }
 
-  main > section {
-    min-height: calc(100svh - 7rem);
-  }
-
   main > section:first-child {
     min-height: calc(100svh - 11rem);
   }
@@ -50,20 +46,15 @@ main > section.grid {
 }
 
 @media (min-width: 768px) {
-  main > section {
-    min-height: 100svh;
-    scroll-margin-top: 0;
-  }
-
-  main > section:not(:first-child) {
-    padding-top: 6rem;
+  #contact {
+    min-height: 60svh;
   }
 
   main > section:first-child {
     min-height: calc(100svh - 4.75rem);
   }
 
-  section section[id] {
+  section[id] {
     scroll-margin-top: 5rem;
   }
 }
