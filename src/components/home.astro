@@ -67,32 +67,18 @@ const technologies = [
         ))}
       </div>
     </div>
-    <button
-      type="button"
-      class="technology-pause mt-3 min-h-11 rounded-sm text-xs text-muted underline underline-offset-4 hover:text-foreground"
-      aria-pressed="false"
-    >
-      Pause technology animation
-    </button>
   </div>
 </section>
 
 <style>
   .technology-viewport {
-    overflow-x: auto;
-  }
-  .technology-strip:not([data-animate]) .technology-list[aria-hidden="true"],
-  .technology-strip:not([data-animate]) .technology-pause {
-    display: none;
+    overflow: hidden;
   }
   .technology-track {
     display: flex;
     width: max-content;
   }
-  .technology-strip[data-animate] .technology-viewport {
-    overflow: hidden;
-  }
-  .technology-strip[data-animate] .technology-track {
+  .technology-track {
     animation: technology-scroll 50s linear infinite;
   }
   .technology-list {
@@ -103,37 +89,20 @@ const technologies = [
     padding-right: 3rem;
     white-space: nowrap;
   }
-  .technology-strip[data-paused] .technology-track {
-    animation-play-state: paused;
-  }
   @keyframes technology-scroll {
     to {
       transform: translateX(-50%);
     }
   }
   @media (prefers-reduced-motion: reduce) {
-    .technology-strip[data-animate] .technology-viewport {
+    .technology-viewport {
       overflow-x: auto;
     }
-    .technology-strip[data-animate] .technology-track {
+    .technology-track {
       animation: none;
     }
-    .technology-list[aria-hidden="true"],
-    .technology-pause {
+    .technology-list[aria-hidden="true"] {
       display: none;
     }
   }
 </style>
-
-<script>
-  const strip = document.querySelector<HTMLElement>(".technology-strip");
-  const pause = strip?.querySelector<HTMLButtonElement>(".technology-pause");
-  strip?.setAttribute("data-animate", "");
-  pause?.addEventListener("click", () => {
-    const paused = strip?.toggleAttribute("data-paused") ?? false;
-    pause.setAttribute("aria-pressed", String(paused));
-    pause.textContent = paused
-      ? "Resume technology animation"
-      : "Pause technology animation";
-  });
-</script>
