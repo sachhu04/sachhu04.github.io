@@ -25,9 +25,16 @@ const startDateFormat = new Intl.DateTimeFormat("en-GB", {
     {experience.map((entry) => (
       <li class="py-5 first:pt-0 last:pb-0">
         <div class="flex flex-col justify-between gap-3 md:flex-row md:gap-8">
-          <div>
-            <h3 class="text-xl font-medium">{entry.organization}</h3>
-            <p class="mt-1 text-muted">{entry.role}</p>
+          <div class="flex items-start gap-4">
+            {entry.logo && (
+              <span class="flex h-11 w-[4.5rem] shrink-0 items-center justify-center rounded-md bg-white p-2">
+                <img src={entry.logo} alt="" width="56" height="16" />
+              </span>
+            )}
+            <div>
+              <h3 class="text-xl font-medium">{entry.organization}</h3>
+              <p class="mt-1 text-muted">{entry.role}</p>
+            </div>
           </div>
           <div class="space-y-1 text-sm text-muted md:shrink-0 md:text-right">
             <p>

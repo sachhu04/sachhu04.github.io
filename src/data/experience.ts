@@ -5,6 +5,7 @@ interface ExperienceEntry {
   start: string;
   end?: string;
   note?: string;
+  logo?: string;
   highlights: string[];
   tools: string[];
 }
@@ -15,6 +16,7 @@ export const experience: ExperienceEntry[] = [
     role: "Incoming intern",
     start: "2027-02-08",
     note: "Incoming",
+    logo: "/svg/hpe.svg",
     highlights: [],
     tools: [],
   },
