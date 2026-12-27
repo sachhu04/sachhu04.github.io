@@ -27,6 +27,12 @@ export default function HeroActions() {
         </svg>
       </a>
       <div className="flex items-center gap-4">
+        <a
+          href="#resume"
+          className="inline-flex min-h-11 items-center rounded-sm py-2 text-muted transition-colors hover:text-foreground"
+        >
+          Resume
+        </a>
         {profiles.map(({ label, href }) => (
           <a
             key={label}
