@@ -1,9 +1,30 @@
 <footer class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-6 border-t border-divider py-6 text-sm text-muted">
   <p>Copyright © 2026 Sachin Singh. All rights reserved.</p>
-  <a
-    href="#home"
-    class="inline-flex min-h-11 items-center rounded-sm underline underline-offset-4"
-  >
-    Back to top
-  </a>
+  <div class="flex flex-wrap items-center gap-x-6">
+    <img
+      id="page-views"
+      alt="Total page views"
+      height="20"
+      referrerpolicy="no-referrer"
+      hidden
+    />
+    <a
+      href="#home"
+      class="inline-flex min-h-11 items-center rounded-sm underline underline-offset-4"
+    >
+      Back to top
+    </a>
+  </div>
 </footer>
+
+<script>
+  const counter = document.querySelector<HTMLImageElement>("#page-views");
+
+  if (counter && window.location.hostname === "sachhu04.github.io") {
+    counter.addEventListener("load", () => {
+      counter.hidden = false;
+    });
+    counter.src =
+      "https://hits.sh/sachhu04.github.io.svg?label=Views&color=303030&labelColor=101010";
+  }
+</script>
