@@ -1,9 +1,10 @@
 interface ExperienceEntry {
   organization: string;
   role: string;
-  location: string;
+  location?: string;
   start: string;
-  end: string;
+  end?: string;
+  note?: string;
   highlights: string[];
   tools: string[];
 }
@@ -11,14 +12,23 @@ interface ExperienceEntry {
 export const experience: ExperienceEntry[] = [
   {
     organization: "Hewlett Packard Enterprise",
-    role: "CPP Intern (Career Preview Program)",
+    role: "Incoming intern",
+    start: "2027-02-08",
+    note: "Incoming",
+    highlights: [],
+    tools: [],
+  },
+  {
+    organization: "Hewlett Packard Enterprise",
+    role: "Career Preview Program · Project intern",
     location: "Remote",
     start: "2026-02",
     end: "2026-07",
     highlights: [
-      "Built a Provisioning Reliability Index (PRI) from 2,000+ provisioning jobs to track reliability trends across distributed systems.",
-      "Developed an infrastructure simulator that modeled 2,500 compute nodes and provisioning failures across cloud environments.",
-      "Used cascade-aware root cause detection to reduce duplicate incident counts by up to 15× and improve metric accuracy.",
+      "Worked with five teammates and HPE mentors on a provisioning reliability project.",
+      "Analyzed 2,000+ provisioning jobs to build a Provisioning Reliability Index (PRI) for distributed systems.",
+      "Developed an infrastructure simulator modeling 2,500 compute nodes and provisioning failures.",
+      "Applied cascade-aware root cause detection to reduce duplicate incident counts by up to 15× and improve metric accuracy.",
     ],
     tools: ["Python", "SQL", "Pandas", "Matplotlib"],
   },

@@ -21,6 +21,10 @@ main > section > h2 {
   align-self: start;
 }
 
+main > section.grid {
+  align-content: start;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;

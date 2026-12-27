@@ -2,6 +2,7 @@ export const profile = {
   name: "Sachin Singh",
   role: "Computer science student",
   institution: "IIIT Kottayam",
+  upcoming: "Incoming intern at Hewlett Packard Enterprise · February 2027",
   introduction:
     "I build web applications and developer tools, from Kubernetes dashboards to interactive algorithm visualizations.",
   email: "sachinsingh.engineer@gmail.com",

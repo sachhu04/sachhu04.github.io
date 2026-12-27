@@ -1,6 +1,13 @@
 ---
 import { experience } from "@/data/experience";
 import DateRange from "./dateRange.astro";
+
+const startDateFormat = new Intl.DateTimeFormat("en-GB", {
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+  timeZone: "UTC",
+});
 ---
 
 <section
@@ -24,21 +31,31 @@ import DateRange from "./dateRange.astro";
           </div>
           <div class="space-y-1 text-sm text-muted md:shrink-0 md:text-right">
             <p>
-              <DateRange start={entry.start} end={entry.end} />
+              {entry.end ? (
+                <DateRange start={entry.start} end={entry.end} />
+              ) : (
+                <time datetime={entry.start}>
+                  Starts {startDateFormat.format(new Date(entry.start))}
+                </time>
+              )}
             </p>
-            <p>{entry.location}</p>
+            <p>{entry.note || entry.location}</p>
           </div>
         </div>
-        <ul class="mt-5 list-disc space-y-2 pl-5 leading-relaxed text-muted">
-          {entry.highlights.map((highlight) => (
-            <li>{highlight}</li>
-          ))}
-        </ul>
-        <p class="mt-4 text-sm text-muted">
-          <span class="font-medium text-foreground">Tools</span>
-          {" · "}
-          {entry.tools.join(", ")}
-        </p>
+        {entry.highlights.length > 0 && (
+          <ul class="mt-5 list-disc space-y-2 pl-5 leading-relaxed text-muted">
+            {entry.highlights.map((highlight) => (
+              <li>{highlight}</li>
+            ))}
+          </ul>
+        )}
+        {entry.tools.length > 0 && (
+          <p class="mt-4 text-sm text-muted">
+            <span class="font-medium text-foreground">Tools</span>
+            {" · "}
+            {entry.tools.join(", ")}
+          </p>
+        )}
       </li>
     ))}
   </ol>
