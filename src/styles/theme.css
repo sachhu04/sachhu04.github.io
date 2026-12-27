@@ -1,0 +1,28 @@
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("/fonts/space-grotesk-latin-wght-normal.woff2") format("woff2");
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+  --color-canvas: #101010;
+  --color-surface: #181818;
+  --color-surface-hover: #242424;
+  --color-foreground: #ededed;
+  --color-muted: #a3a3a3;
+  --color-divider: #303030;
+  --color-control: #727272;
+}
+
+::selection {
+  color: var(--color-canvas);
+  background: var(--color-foreground);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-foreground);
+  outline-offset: 3px;
+}

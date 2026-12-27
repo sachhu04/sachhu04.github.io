@@ -37,32 +37,28 @@ const projects: Project[] = [
 
 <section
   id="projects"
-  class="py-12 border-t border-[#ffffff10] text-[var(--white)]"
+  class="py-12 border-t border-divider"
 >
   <div class="max-w-5xl mx-auto">
-    <h2 class="text-lg text-[var(--sec)] mb-2 shiny-sec">My work</h2>
-    <h3 class="text-4xl md:text-5xl font-medium mb-8">Projects</h3>
+    <h2 class="text-sm font-medium text-muted mb-2">My work</h2>
+    <h3 class="text-4xl md:text-5xl font-medium tracking-tight mb-8">Projects</h3>
 
     <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
       {
         projects.map((project) => (
-          <div class="group">
+          <div>
             <a
               href={project.preview}
               target="_blank"
               rel="noopener noreferrer"
-              class="block"
+              class="grid w-full h-48 md:h-72 place-items-center rounded-2xl border border-divider bg-surface hover:bg-surface-hover transition-colors mb-4"
             >
-              <div class="rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300 mb-4">
-                <div class="grid w-full h-48 md:h-72 place-items-center bg-[#1a1a1a] text-white">
-                  {project.title}
-                </div>
-              </div>
+              {project.title}
             </a>
             <div class="flex items-center px-3">
               <div class="flex-grow">
                 <h4 class="text-2xl font-semibold">{project.title}</h4>
-                <span class="py-1 text-sm text-[var(--white-icon)]">
+                <span class="py-1 text-sm text-muted">
                   {project.status}
                 </span>
               </div>
@@ -71,7 +67,7 @@ const projects: Project[] = [
                   target="_blank"
                   href={project.link}
                   aria-label="GitHub"
-                  class="size-14 flex justify-center items-center text-[var(--white-icon)] hover:text-white transition duration-300 ease-in-out border border-1 border-[var(--white-icon-tr)] p-3 rounded-xl bg-[#1414149c] hover:bg-[var(--white-icon-tr)]"
+                  class="size-14 flex justify-center items-center text-muted hover:text-foreground transition-colors border border-divider p-3 rounded-xl bg-surface hover:bg-surface-hover"
                 >
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
@@ -86,7 +82,7 @@ const projects: Project[] = [
                   target="_blank"
                   href={project.preview}
                   aria-label="Preview"
-                  class="size-14 flex justify-center items-center text-[var(--white-icon)] hover:text-white transition duration-300 ease-in-out border border-1 border-[var(--white-icon-tr)] p-3 rounded-xl bg-[#1414149c] hover:bg-[var(--white-icon-tr)]"
+                  class="size-14 flex justify-center items-center text-muted hover:text-foreground transition-colors border border-divider p-3 rounded-xl bg-surface hover:bg-surface-hover"
                 >
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
@@ -107,9 +103,9 @@ const projects: Project[] = [
       target="_blank"
       href="https://github.com"
       aria-label="GitHub"
-      class="w-full flex items-center justify-center gap-2 mt-9 text-[var(--white-icon)] hover:text-white transition duration-300 ease-in-out border border-[var(--white-icon-tr)] p-3 rounded-full bg-[#1414149c] hover:bg-[var(--white-icon-tr)] hover:scale-105"
+      class="w-full flex items-center justify-center gap-2 mt-9 text-muted hover:text-foreground transition-colors border border-divider p-3 rounded-full bg-surface hover:bg-surface-hover"
     >
-      <span class="md:text-lg text-md">More projects on</span>
+      <span class="md:text-lg text-base">More projects on</span>
       <svg
         xmlns="http://www.w3.org/2000/svg"
         viewBox="0 0 24 24"

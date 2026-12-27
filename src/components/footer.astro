@@ -1,4 +1,4 @@
-<footer class="w-full py-12 border-t border-[#ffffff10]">
+<footer class="w-full py-12 border-t border-divider">
   <div class="max-w-5xl mx-auto">
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-10">
       <div class="flex flex-col lg:items-start items-center space-y-6 gap-9">
@@ -27,7 +27,7 @@
                 class="flex flex-col items-center group"
                 aria-label={link.label}
               >
-                <div class="text-[var(--white-icon)] hover:text-[var(--white)] transition duration-300 ease-in-out">
+                <div class="text-muted hover:text-foreground transition duration-300 ease-in-out">
                   <div set:html={link.icon} />
                 </div>
               </a>
@@ -60,7 +60,7 @@
               },
             ].map((tech) => (
               <div class="flex items-center justify-center lg:justify-normal space-x-3">
-                <span class="text-[var(--white-icon)] text-sm">
+                <span class="text-muted text-sm">
                   {tech.desc}
                 </span>
                 <img
@@ -69,7 +69,7 @@
                   class="h-5 w-5 object-contain filter brightness-0 invert opacity-50"
                   loading="lazy"
                 />
-                <span class="text-[var(--white-icon)] text-sm">
+                <span class="text-muted text-sm">
                   {tech.name}
                 </span>
               </div>
@@ -79,8 +79,8 @@
       </div>
     </div>
 
-    <div class="mt-12 pt-8 border-t border-[#ffffff10]">
-      <p class="text-center text-sm text-[var(--white-icon)] space-y-2">
+    <div class="mt-12 pt-8 border-t border-divider">
+      <p class="text-center text-sm text-muted space-y-2">
         Based on <a href="https://github.com/Gothsec/dark-minimal" class="underline">Dark Minimal</a>
         by Oscar Hernandez (<a href="/dark-minimal-LICENSE.txt" class="underline">MIT License</a>).
       </p>

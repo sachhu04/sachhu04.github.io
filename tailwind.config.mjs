@@ -3,23 +3,17 @@ export default {
   content: ["./src/**/*.{astro,html,js,jsx,md,mdx,svelte,ts,tsx,vue}"],
   theme: {
     extend: {
-      keyframes: {
-        scaleAnim: {
-          '0%': { transform: 'scale(1)' },
-          '50%': { transform: 'scale(1.1)' },
-          '100%': { transform: 'scale(1)' },
-        },
-        'heart-pulse': {
-          '0%': { transform: 'scale(1)' },
-          '25%': { transform: 'scale(1.1)' },
-          '50%': { transform: 'scale(1)' },
-          '75%': { transform: 'scale(1.06)' },
-          '100%': { transform: 'scale(1)' },
-        },
+      colors: {
+        canvas: "var(--color-canvas)",
+        surface: "var(--color-surface)",
+        "surface-hover": "var(--color-surface-hover)",
+        foreground: "var(--color-foreground)",
+        muted: "var(--color-muted)",
+        divider: "var(--color-divider)",
+        control: "var(--color-control)",
       },
-      animation: {
-        scale: 'scaleAnim 300ms ease-in-out',
-        'heart-pulse': 'heart-pulse 0.6s ease-in-out',
+      fontFamily: {
+        sans: ['"Space Grotesk"', "system-ui", "sans-serif"],
       },
     },
   },

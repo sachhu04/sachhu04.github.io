@@ -17,4 +17,4 @@ Open `http://localhost:4321`. Run `npm run build` to type-check the project and 
 
 Based on [Dark Minimal](https://github.com/Gothsec/dark-minimal) by Oscar Hernandez. This import is based on [upstream revision `6dcad43`](https://github.com/Gothsec/dark-minimal/tree/6dcad43d85d1be78c310e5ce3b5f088349ae0da2). The [original MIT license](public/dark-minimal-LICENSE.txt) is included in the repository and the static build.
 
-The bundled Montserrat font is distributed under the [SIL Open Font License](public/fonts/OFL-Montserrat.txt).
+The self-hosted Space Grotesk font is distributed under the [SIL Open Font License](public/fonts/OFL-Space-Grotesk.txt). The Latin variable font comes from `@fontsource-variable/space-grotesk` version `6.0.1`.
