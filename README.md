@@ -1,21 +1,14 @@
 # Sachin Singh — Portfolio
 
-A static portfolio for Sachin Singh, a computer science student at IIIT Kottayam. It showcases professional experience, engineering projects, technical skills, education, and contact details.
+My personal website, where I share my projects and a bit about my experience.
 
-[Visit the portfolio](https://sachhu04.github.io/)
+**Live site:** [sachhu04.github.io](https://sachhu04.github.io/)
 
-The site uses Astro, React, TypeScript, and Tailwind CSS. Project screenshots and the Space Grotesk font are served locally.
-
-## Features
-
-- Responsive, dark-themed layout with section navigation and reduced-motion support.
-- Featured projects with screenshots, technical highlights, source repositories, and live-site links.
-- Experience, education, skills, achievements, and a downloadable resume.
-- A Formspree contact form alongside direct email, phone, and social links.
+Built with Astro, React, TypeScript, and Tailwind CSS.
 
 ## Local development
 
-Use Node.js 22.12 or newer and npm. The GitHub Actions workflow uses Node.js 24.
+You'll need Node.js 22.12 or newer and npm. The deployment workflow uses Node.js 24.
 
 ```sh
 npm ci
@@ -29,7 +22,7 @@ npm run build
 npm run preview
 ```
 
-The build runs Astro's type checker and writes the static site to `dist/`. The preview command serves that production build locally.
+The build checks the Astro files and writes the site to `dist/`. Use `npm run preview` to view that build locally.
 
 ## Customization
 
@@ -42,21 +35,19 @@ The build runs Astro's type checker and writes the static site to `dist/`. The p
 | Education | `src/data/education.ts` |
 | Achievements | `src/data/achievements.ts` |
 
-Project screenshots are stored in `src/assets/projects/`. Update the image import and descriptive alt text in `src/data/projects.ts` when replacing one. Astro generates responsive WebP variants during the build.
+Project screenshots live in `src/assets/projects/`. When replacing one, update its import and alt text in `src/data/projects.ts`. Astro generates responsive WebP images during the build.
 
-The downloadable resume is `public/Sachin-Singh-Resume.pdf`. Replace that file with an updated PDF, or update `resumePath` in `src/data/profile.ts` to match a different file in `public/`. Update the resume separately when portfolio data changes.
+To update the resume, replace `public/Sachin-Singh-Resume.pdf`. If the filename changes, update `resumePath` in `src/data/profile.ts` too.
 
 Global colors and typography are defined in `src/styles/theme.css` and `tailwind.config.mjs`. The favicon and social preview live in `public/`. The canonical site address is configured in `astro.config.mjs`.
 
-The contact form endpoint is configured in `src/components/contact.astro`. Formspree must be enabled and configured to receive messages for that form. Its submission endpoint is part of the generated page. Account API keys should remain private and are not needed by this site. The form can be configured in the Formspree dashboard to restrict submissions to `sachhu04.github.io`.
+The contact form uses Formspree. Its endpoint is in `src/components/contact.astro`, and the form must be enabled in the Formspree dashboard. The endpoint is visible in the page source. Keep account API keys private. You can restrict form submissions to `sachhu04.github.io` in the Formspree project settings.
 
 ## GitHub Pages
 
-The site address is [sachhu04.github.io](https://sachhu04.github.io/). In the repository's **Settings → Pages**, select **GitHub Actions** as the build and deployment source. This uses the Astro build output instead of the default Jekyll builder.
+In the repository's **Settings → Pages**, select **GitHub Actions** as the source. This lets GitHub build the Astro site.
 
-The workflow in `.github/workflows/deploy.yml` builds the site and uploads `dist/` on pushes to `main`. It deploys only when manually started from **Actions → Build and deploy to GitHub Pages → Run workflow**. Select `main` and run it after the site has been approved for publication. The workflow uses the `github-pages` environment.
-
-A successful local build does not verify the hosted Pages configuration. Review the Actions run and the deployed site after the first release.
+Pushes to `main` build the site but don't deploy it. To publish, go to **Actions → Build and deploy to GitHub Pages → Run workflow**, select `main`, and run it. Check that both the build and deploy jobs pass.
 
 ## Attribution and licenses
 
