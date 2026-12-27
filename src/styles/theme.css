@@ -17,6 +17,22 @@
   --color-control: #727272;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@media (max-width: 767px) {
+  body {
+    padding-bottom: 5rem;
+  }
+}
+
+section[id] {
+  scroll-margin-top: 5rem;
+}
+
 ::selection {
   color: var(--color-canvas);
   background: var(--color-foreground);
