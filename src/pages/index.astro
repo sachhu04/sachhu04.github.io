@@ -7,10 +7,12 @@ import Contact from "@/components/contact.astro";
 import Footer from "@/components/footer.astro";
 ---
 
-<Layout title="Your name">
+<Layout>
   <Nav />
-  <Home />
-  <Projects />
-  <Contact />
+  <main id="main-content" tabindex="-1" class="mx-auto max-w-5xl">
+    <Home />
+    <Projects />
+    <Contact />
+  </main>
   <Footer />
 </Layout>
