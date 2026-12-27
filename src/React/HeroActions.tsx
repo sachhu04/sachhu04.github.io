@@ -35,7 +35,9 @@ export default function HeroActions() {
       </a>
       <a
         href={"mailto:" + profile.email}
-        aria-label="Email"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Email (opens in a new tab or app)"
         className="grid size-14 place-items-center rounded-xl border border-divider bg-surface text-muted transition-colors hover:bg-surface-hover hover:text-foreground"
       >
         <svg
