@@ -1,7 +1,23 @@
 ---
 const navigation = [
   { href: "#home", label: "Home", path: "M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z" },
+  {
+    href: "#experience",
+    label: "Experience",
+    path: "M4 7h16v13H4zM9 7V4h6v3M4 12h16",
+  },
   { href: "#projects", label: "Projects", path: "M3 5h6l2 2h10v12H3z" },
+  { href: "#skills", label: "Skills", path: "m9 18-6-6 6-6m6 0 6 6-6 6" },
+  {
+    href: "#education",
+    label: "Education",
+    path: "m2 9 10-5 10 5-10 5-10-5zm4 3v5c4 3 8 3 12 0v-5m4-3v7",
+  },
+  {
+    href: "#achievements",
+    label: "Achievements",
+    path: "M8 4h8v5a4 4 0 0 1-8 0zm0 2H4v2a4 4 0 0 0 4 4m8-6h4v2a4 4 0 0 1-4 4m-4 1v5m-4 2h8",
+  },
   {
     href: "#contact",
     label: "Contact",
@@ -21,17 +37,17 @@ const navigation = [
     aria-label="Primary"
     class="fixed inset-x-0 bottom-0 z-40 border-t border-divider bg-canvas md:inset-x-auto md:bottom-auto md:left-1/2 md:top-6 md:-translate-x-1/2 md:rounded-full md:border md:bg-surface"
   >
-    <ul class="flex items-center justify-around px-3 text-xs md:justify-center md:gap-10 md:px-8 md:text-base">
+    <ul class="grid grid-cols-4 items-center px-2 text-[0.65rem] md:flex md:justify-center md:gap-4 md:px-5 md:text-sm lg:gap-6 lg:text-base">
       {navigation.map(({ href, label, path }) => (
         <li>
           <a
             href={href}
             aria-current={label === "Home" ? "location" : undefined}
-            class="nav-link flex min-h-[4.5rem] min-w-20 flex-col items-center justify-center gap-1 rounded-sm text-muted transition-colors hover:text-foreground md:min-h-12 md:min-w-0 md:flex-row md:gap-3"
+            class="nav-link relative flex min-h-14 min-w-0 flex-col items-center justify-center gap-1 rounded-sm text-muted transition-colors hover:text-foreground md:min-h-12 md:flex-row"
           >
             <span
               aria-hidden="true"
-              class="nav-indicator hidden size-1.5 rounded-full bg-foreground md:block"
+              class="nav-indicator absolute -left-3 size-1.5 rounded-full bg-foreground"
             />
             <svg
               aria-hidden="true"
@@ -76,13 +92,28 @@ const navigation = [
   );
   function updateCurrentSection() {
     let current = "#home";
-    for (const id of ["projects", "contact"]) {
+    for (const id of [
+      "experience",
+      "projects",
+      "skills",
+      "education",
+      "achievements",
+      "contact",
+    ]) {
       const section = document.getElementById(id);
       if (
         section &&
         section.getBoundingClientRect().top <= window.innerHeight / 3
       )
         current = `#${id}`;
+    }
+    const page = document.scrollingElement;
+    if (
+      page &&
+      page.scrollTop > 0 &&
+      page.scrollTop + window.innerHeight >= page.scrollHeight - 2
+    ) {
+      current = "#contact";
     }
     links.forEach((link) => {
       if (link.getAttribute("href") === current)
