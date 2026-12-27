@@ -7,5 +7,6 @@ export const profile = {
   links: {
     github: "https://github.com/sachhu04",
     linkedin: "https://linkedin.com/in/sachin--singh",
+    leetcode: "https://leetcode.com/u/sxchin/",
   },
 };

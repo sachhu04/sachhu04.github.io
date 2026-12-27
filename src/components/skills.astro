@@ -1,0 +1,23 @@
+---
+import { skillGroups } from "@/data/skills";
+---
+
+<section
+  id="skills"
+  aria-labelledby="skills-title"
+  class="grid gap-8 border-t border-divider py-12 md:py-16 lg:grid-cols-[1fr_2fr] lg:gap-12"
+>
+  <h2 id="skills-title" class="text-4xl font-medium tracking-tight md:text-5xl">
+    Technical skills
+  </h2>
+  <dl class="grid gap-x-8 gap-y-6 sm:grid-cols-2">
+    {skillGroups.map(({ name, skills }) => (
+      <div>
+        <dt class="font-medium">{name}</dt>
+        <dd class="mt-1.5 text-sm leading-relaxed text-muted">
+          {skills.join(", ")}
+        </dd>
+      </div>
+    ))}
+  </dl>
+</section>

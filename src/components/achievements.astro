@@ -1,0 +1,38 @@
+---
+import { achievements } from "@/data/achievements";
+---
+
+<section
+  id="achievements"
+  aria-labelledby="achievements-title"
+  class="grid gap-8 border-t border-divider py-12 md:py-16 lg:grid-cols-[1fr_2fr] lg:gap-12"
+>
+  <h2
+    id="achievements-title"
+    class="text-4xl font-medium tracking-tight md:text-5xl"
+  >
+    Achievements
+  </h2>
+  <ul class="divide-y divide-divider">
+    {achievements.map((achievement) => (
+      <li class="py-5 first:pt-0 last:pb-0">
+        <h3 class="text-xl font-medium">{achievement.title}</h3>
+        <p class="mt-1.5 leading-relaxed text-muted">
+          {achievement.description}
+        </p>
+        {achievement.links && (
+          <div class="mt-1 flex flex-wrap gap-x-4 text-sm">
+            {achievement.links.map(({ label, href }) => (
+              <a
+                href={href}
+                class="inline-flex min-h-11 items-center rounded-sm underline decoration-divider underline-offset-4 transition-colors hover:decoration-current"
+              >
+                {label}
+              </a>
+            ))}
+          </div>
+        )}
+      </li>
+    ))}
+  </ul>
+</section>
