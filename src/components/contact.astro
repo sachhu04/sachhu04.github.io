@@ -28,9 +28,12 @@ const socialLinks = [
           <dd>
             <a
               href={"mailto:" + profile.email}
+              target="_blank"
+              rel="noopener noreferrer"
               class="inline-flex min-h-11 max-w-full items-center rounded-sm text-sm underline decoration-divider underline-offset-4 hover:decoration-current [overflow-wrap:anywhere] sm:text-base md:text-lg"
             >
               {profile.email}
+              <span class="sr-only"> (opens email in a new tab or app)</span>
             </a>
           </dd>
         </div>
