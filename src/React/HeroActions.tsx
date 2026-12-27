@@ -7,7 +7,9 @@ export default function HeroActions() {
     <div className="flex flex-wrap items-center gap-2 text-sm font-medium">
       <a
         href={profile.links.github}
-        aria-label="GitHub"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="GitHub (opens in a new tab)"
         className="grid size-14 place-items-center rounded-xl border border-divider bg-surface text-muted transition-colors hover:bg-surface-hover hover:text-foreground"
       >
         <svg
@@ -21,7 +23,9 @@ export default function HeroActions() {
       </a>
       <a
         href={profile.links.linkedin}
-        aria-label="LinkedIn"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="LinkedIn (opens in a new tab)"
         className="grid size-14 place-items-center rounded-xl border border-divider bg-surface text-muted transition-colors hover:bg-surface-hover hover:text-foreground"
       >
         <svg

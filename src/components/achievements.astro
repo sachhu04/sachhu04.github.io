@@ -25,9 +25,12 @@ import { achievements } from "@/data/achievements";
             {achievement.links.map(({ label, href }) => (
               <a
                 href={href}
+                target="_blank"
+                rel="noopener noreferrer"
                 class="inline-flex min-h-11 items-center rounded-sm underline decoration-divider underline-offset-4 transition-colors hover:decoration-current"
               >
                 {label}
+                <span class="sr-only"> (opens in a new tab)</span>
               </a>
             ))}
           </div>

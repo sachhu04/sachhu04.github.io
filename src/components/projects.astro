@@ -21,9 +21,12 @@ const imageSizes =
     </h2>
     <a
       href={`${profile.links.github}?tab=repositories`}
+      target="_blank"
+      rel="noopener noreferrer"
       class="rounded-sm text-sm text-muted underline underline-offset-4 transition-colors hover:text-foreground"
     >
       All repositories on GitHub
+      <span class="sr-only"> (opens in a new tab)</span>
     </a>
   </div>
   <ul class="grid gap-x-8 gap-y-12 lg:grid-cols-2">
@@ -52,7 +55,11 @@ const imageSizes =
               ({ label, url }) => (
                 <a
                   href={url}
-                  aria-label={project.name + " — " + label}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={
+                    project.name + " — " + label + " (opens in a new tab)"
+                  }
                   class="inline-flex min-h-11 items-center gap-1.5 rounded-sm underline decoration-divider underline-offset-4 transition-colors hover:decoration-current"
                 >
                   {label}
