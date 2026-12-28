@@ -50,7 +50,7 @@ export const projects: Project[] = [
     },
     screenshot: {
       image: transitops,
-      alt: "TransitOps overview with fleet status, dispatch controls, and a revenue chart.",
+      alt: "TransitOps public page with sign-in and a preview of the operations dashboard.",
     },
   },
   {
